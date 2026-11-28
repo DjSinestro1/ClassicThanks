@@ -1,8 +1,11 @@
 ## Interface: 11509
 ## Title: ClassicThanks
-## Notes: Automatically whisper thanks for player buffs lasting over two minutes.
+## Notes: Automatic thank-you whispers and targeted emotes for buffs lasting over five minutes.
 ## Author: Sinestro
-## Version: 0.1.0-beta.5
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\ClassicThanks\minimap.tga
 ## SavedVariables: ClassicThanksDB
+## SavedVariablesPerCharacter: ClassicThanksCharDB
+## OptionalDeps: Leatrix_Plus
 
 ClassicThanks.lua

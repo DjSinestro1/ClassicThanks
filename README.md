@@ -1,41 +1,142 @@
 # ClassicThanks
 
-Automatic private thank-you whispers for **Blizzard WoW Classic Era 1.15.9**, including Hardcore on that client. Initial beta by Sinestro; other Classic expansions are not yet validated.
+Friendly automatic thank-you whispers and targeted built-in emotes, plus custom emote drafts for
+**World of Warcraft: Classic Era 1.15.9**, by Sinestro.
 
-When another player gives you a helpful buff lasting **strictly longer than two minutes**, ClassicThanks whispers one of 28 friendly replies. No manual send step is required. Upgrading migrates earlier SAY settings to WHISPER.
+## Features
 
-Self-buffs, NPC buffs, short heals-over-time, and missing/zero durations are ignored. The combat log identifies the caster; the player's helpful-aura list verifies duration. Existing buffs on login do not trigger thanks. Detection pauses for two seconds after entering the world.
+- Thanks players for newly applied or refreshed helpful buffs whose reported duration is **strictly greater than five minutes (300 seconds)**. Three-minute Battle Shout and buffs lasting exactly five minutes are ignored.
+- Uses 28 varied thank-you messages and avoids repeating the same reply twice in a row.
+- Supports your own random whisper list in a separate **Edit replies** window. Paste one reply per line; use shared lists or a different list for each character.
+- Supports custom whispers with `{name}` for the buff caster's character name and `%s` for the buff name.
+- Can save a different custom whisper for each character, or use one shared message. Existing shared messages remain the default.
+- Sends a private whisper by default, or a targeted emote without requiring the buff caster to be selected.
+- In **Emote** mode, leave the field blank for automatic Thank or random animated emotes. With custom text saved, a prompt offers **Prepare emote** after a buff: click it, then press Enter to send. Custom text uses `{name}` and `%s` and does not animate your character.
+- Waits five seconds after detecting a qualifying buff before replying.
+- Supports fixed `THANK` emotes or random positive emotes such as Salute, Bow, Wave, Cheer, and Applaud.
+- Random animated emotes wait for you to stop moving or falling, for up to 10 extra seconds after the configured delay. Default THANK, custom text, and whispers do not use this movement wait.
+- Replies to different players are spaced three seconds apart rather than dropping the second reply. Waiting replies expire if they become too old.
+- Can suppress whispers when the buff came from a party or raid member while still allowing emotes.
+- Includes an ignored-buff list using spell names or spell IDs, useful for buffs such as Campfire.
+- Ignores self-buffs, NPC buffs, permanent or unknown-duration effects, short effects such as Renew, and existing buffs restored during login, reloads, portals, or zone/instance transfers.
+- Attempts both whisper and emote replies during combat, while still skipping safely when the client hides aura or caster information or blocks the action.
+- Includes a saved option to hide the minimap button.
+- Settings persist across reloads and logouts.
 
-Replies include British/Cockney, US street and retro jive-style, Australian, New Zealand, South African, Irish, and Canadian expressions. No consecutive random repeats. Custom messages remain supported.
+## Install
 
-The delay is about one second after duration verification, with a 60-second per-player cooldown and three-second global limit. Extra simultaneous thanks are dropped. WoW may still restrict chat; counters show API requests, not confirmed delivery.
+Download the release ZIP, not GitHub's source archive. Extract the **ClassicThanks** folder into your Classic Era client's `_classic_era_/Interface/AddOns` directory, then restart the client if it was open. Enable `ClassicThanks` in the AddOns list. Disable any other automatic thank-you addon to avoid duplicate messages.
 
-## Install and commands
+This release targets Classic Era 1.15.9, including Hardcore on that client. It preserves combat-log caster detection for buffs whose aura does not expose a source unit, while verifying their duration in the player's aura list. It also supports readable native aura source units. This release does not claim validation for other Classic expansions.
 
-Extract `ClassicThanks` into `_classic_era_/Interface/AddOns`, restart the client, and enable the addon. Do not run another auto-thanks addon alongside it.
+The final structure must be:
 
-- `/ct on` / `/ct off` - enable or disable.
-- `/ct status` - settings and diagnostics.
-- `/ct mode whisper` - automatic private replies (default).
-- `/ct mode emote` - built-in THANK emote directed at the buff caster.
-- `/ct preview` - local preview; sends nothing.
-- `/ct cooldown 60` - 30-3600 seconds.
-- `/ct groups on|off` - thanks while grouped (default on).
-- `/ct message Thanks for %s!` - custom message; `%s` inserts the buff name.
-- `/ct message random` - restore all 28 replies.
+`Interface/AddOns/ClassicThanks/ClassicThanks.toc`
 
-`/classicthanks` is an alias. Settings persist across reloads. `channel` is an alias for `mode`; SAY is not supported.
+## In-game options
 
-Emote mode uses the game's fixed thank-you, not the 28 whisper phrases or custom text. It passes the caster's plain character name (without a realm suffix) to the emote API; whispers keep their realm-qualified addresses. It never changes your target or requires you to target the caster. The equivalent fix was verified in-game on Forever; targeted delivery on this client still needs testing. Range/client restrictions may prevent the intended result. Failed requests do not trigger a whisper fallback or retry. Mode changes cancel pending replies.
+Open the settings window with:
 
-Emote return values are handled as restriction flags, matching [Blizzard's chat UI](https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrameEditBox.lua), rather than as success flags.
+`/ct gui`
 
-## Test
+You can also click the blue Thank You heart button on the minimap's outer edge (bottom-left by default). Drag the button around the minimap to reposition it; its position is saved. The options window controls enabling the addon, Whisper or Emote mode, reply delay, cooldown, group behavior, random emotes, custom messages, and ignored buffs. Settings are saved automatically. Valid delay and cooldown values save as you type; pressing Enter is not required.
 
-Wait two seconds after login. Ask another player for a buff longer than two minutes. Expect an automatic private reply after about one second, and no repeat within 60 seconds. Renew, self-buffs, duplicate events, and reloads must not generate thanks.
+Click the minimap icon once to open options and again to close them, including when the icon is inside Leatrix Plus's button bag. `/ct gui` always opens options.
 
-Mocked tests cover both modern and legacy Classic aura APIs. In-game validation is still needed. Run `lua5.1 tests/test.lua` from the repository root; `build.ps1` packages the addon.
+Uncheck **Show minimap button** to hide the button. This choice is saved across reloads and logouts. You can always reopen settings with `/ct gui` and show it again.
 
-Source and downloads: https://github.com/DjSinestro1/ClassicThanks
+**Square minimaps and icon bags:** when Leatrix Plus or another addon provides the shared LibDBIcon/LibDataBroker libraries, ClassicThanks registers a standard icon so Leatrix's minimap button bag can collect it and control its placement. Your existing button position and visibility are preserved. Without those libraries, the standalone button follows round or square minimap edges and adjusts when the map is resized. No separate library download is required.
 
-All rights reserved.
+### Shared or character-specific reply text
+
+Leave **Use character-specific reply text** unchecked to use shared text. Existing custom whispers keep working this way by default.
+
+To give an alt its own roleplay message, check that option in `/ct gui`, type the character's message, and click **Save message**. That character remembers both the text and the checked option across logouts. Other characters keep their own choice. Whisper and custom-emote text are saved separately within each scope.
+
+Switching the checkbox displays the saved text for that scope without deleting the other scope's text. A new character-specific slot starts blank. Saving a blank whisper uses rotating replies; saving a blank custom emote uses built-in Thank or random animations. **Reset defaults** clears only the selected scope's reply text.
+
+Only the custom reply text and its scope choice are character-specific. Modes, cooldowns, reply delays, and the other settings remain shared.
+
+### Make your own whisper reply list
+
+1. Open `/ct gui` and select **Whisper**.
+2. Choose shared text or check **Use character-specific reply text** for this character only.
+3. Click **Edit replies** next to the reply summary.
+4. Enter one reply per line, or paste your whole list. `{name}` inserts the caster and `%s` inserts the buff.
+5. Click **Save**. The summary shows **Custom list** and the number of replies.
+
+For example:
+
+```text
+Cheers, {name}! Appreciate the %s.
+{name}, you're a legend. Thanks!
+That buff will come in handy. Much appreciated!
+```
+
+Whispers choose randomly from the saved list without repeating the previous reply when there is more than one. You can save up to 100 different replies, each up to 200 bytes before inserting names. Blank lines and identical duplicate lines are ignored. Invalid lines are identified before saving; your previous list stays intact until the new list is valid and saved.
+
+**Cancel**, the X button, or Escape discards unsaved edits. **Restore defaults**, or saving an empty list, restores the 28 built-in whispers for the selected scope. Saving the main **Custom whisper** field switches back to a single reply without deleting your saved list; reopen **Edit replies** and save to reactivate it. **Reset defaults** clears the selected scope's saved list too.
+
+Whisper lists are automatic and do not affect emotes. The same delay, cooldown, buff-duration requirement, and group filters still apply.
+
+### Write a custom emote
+
+1. Open `/ct gui` and select **Emote**.
+2. In **Custom emote**, enter `{name}, thanks for the %s!` or your own wording.
+3. Click **Save message**.
+4. After someone gives you a qualifying buff, click **Prepare emote** on the prompt, then press **Enter** to send.
+
+`{name}` becomes the caster's name and `%s` becomes the buff's name. WoW supplies your character's name at the start, as it does for a manually typed `/em`. You may include a leading `/em` in the settings text if you prefer; it is removed before saving. The same text box edits custom whispers in Whisper mode, and each mode keeps its own text.
+
+With custom text saved, a small prompt appears after the configured reply delay, showing the caster and your message. Click **Prepare emote** to fill the normal chat box, then **press Enter to send**. Escape cancels the chat draft; **Skip** dismisses a pending prompt. Nothing is sent or focused automatically, and an already-open chat message is not overwritten. No whisper or built-in animation is sent as well.
+
+Custom emote prompts expire after 60 seconds and at most five are kept, with one per caster. Disabling the addon, zoning, or changing relevant settings clears pending prompts. The per-caster cooldown starts when you prepare a draft; diagnostics count it as prepared, not confirmed sent, because you may edit or cancel it in chat.
+
+**Why the extra step?** This version prepares custom text emotes for manual sending to respect client restrictions. The addon no longer attempts that blocked send, even inside an instance. Your Enter key sends through the normal game chat instead. Whispers and built-in Thank/random emotes remain automatic when the client permits them.
+
+To return to automatic built-in emotes, clear the custom emote text and click **Save message**. The normal Thank emote is directed at the buff caster by name without targeting them or clicking Prepare. The random-animations checkbox chooses random built-in emotes instead. `/ct preview` shows a local sample without sending it.
+
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `/ct gui` | Open the in-game options window |
+| `/ct minimap on` / `/ct minimap off` | Show or hide the minimap button |
+| `/ct status` | Show settings and session diagnostics |
+| `/ct on` / `/ct off` | Enable or disable automatic replies |
+| `/ct mode whisper` | Send a private whisper; default mode |
+| `/ct mode emote` | Offer custom emote drafts, or automatically use Thank/random emotes if the text is blank |
+| `/ct delay 5` | Set the reply delay from 0 to 60 seconds |
+| `/ct cooldown 60` | Set the per-player cooldown from 10 to 3600 seconds; default 60 |
+| `/ct groups on` / `/ct groups off` | Allow or suppress all thanks while grouped |
+| `/ct groupwhisper on` / `/ct groupwhisper off` | Allow or suppress whispers to party/raid buff casters |
+| `/ct emotes thank` / `/ct emotes random` | Choose fixed THANK or random positive emotes |
+| `/ct messagescope global` / `/ct messagescope character` | Choose the shared or character-specific custom whisper |
+| `/ct message Thank you {name} for the %s!` | Set a custom whisper; `{name}` becomes the caster's name and `%s` becomes the buff name |
+| `/ct message random` | Use the 28 rotating messages in the selected scope |
+| `/ct emotetext <text>` | Save custom `/em` text in the selected scope |
+| `/ct emotetext default` | Clear custom emote text and restore built-in Thank/random emotes |
+| `/ct ignore add <name or ID>` | Add a buff to the ignore list |
+| `/ct ignore remove <name or ID>` | Remove a buff from the ignore list |
+| `/ct ignore list` | Show ignored buffs |
+| `/ct ignore clear` | Clear the ignored-buff list |
+| `/ct preview` | Show a local sample without sending anything |
+| `/ct debug` | Toggle local chat-attempt diagnostics |
+
+`/classicthanks` and `/ClassicThanks` are aliases for `/ct`.
+
+For example, `Thank you {name} for the %s!` becomes `Thank you Steamboots for the Blessing of Might!`. This works in the custom-whisper field in `/ct gui` as well as with the message command. Use `/ct preview` to check it locally with example names.
+
+The message commands and preview use the selected scope. The Save message button edits custom emote text in Emote mode, and custom whisper text in Whisper mode. The earlier `/ct mode custom` command remains an alias for Emote for compatibility, not a separate mode.
+
+## Important behavior
+
+The addon intentionally ignores buffs that were already present during login, reload, zoning, or instance transfers so it does not thank everyone nearby for old buffs. New qualifying buffs must be detected while the client is ready. Combat does not automatically cancel a reply, but client restrictions, range limits, or unreadable aura data can still prevent it. Blocked actions are not repeatedly retried.
+
+Random animated emotes are selected only after the player is confirmed stationary and not falling. While moving, the addon waits up to 10 additional seconds after the normal reply delay, then discards the reply instead of sending a stale thank-you. If movement information is unavailable or hidden, it uses the same bounded wait. Default THANK does not require readable movement information. This does not guarantee that the client will play an animation or deliver an emote.
+
+When two players buff you close together, their replies queue with three-second anti-spam spacing. Waiting is bounded to avoid sending stale replies. The per-caster cooldown is shared across reply modes: switching from Whisper to Emote does not thank the same player again immediately. `/ct status` shows the last reply decision to help identify cooldown, movement, or client-blocking problems.
+
+Whispers use the caster's realm-qualified name. Emotes use the caster's plain character name and do not read or change your selected target.
+
+All rights reserved. No affiliation with Blizzard Entertainment.

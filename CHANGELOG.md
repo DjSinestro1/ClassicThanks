@@ -1,3 +1,15 @@
+# 1.0.0
+
+- Brings the options window and behavior up to Forever Thanks 0.1.0.23.
+- Adds shared or character-specific custom whispers, caster/buff placeholders, and editable random whisper reply lists.
+- Adds targeted Thank/random animated emotes plus optional custom-emote drafts (Prepare emote, then Enter).
+- Adds a five-second default delay, per-caster cooldowns from 10 to 3600 seconds, group-whisper filters, and ignored buffs.
+- Thanks only for buffs lasting strictly more than five minutes; ignores restored login/zoning buffs and short effects.
+- Allows combat replies when client data is readable and chat is permitted; skips hidden/restricted data safely.
+- Spaces replies from different casters instead of dropping the second, and waits briefly for random animations when moving.
+- Adds the heart minimap button with click-to-toggle options, saved hide/show, square-map positioning, and Leatrix Plus icon-bag compatibility.
+- Preserves existing settings and client-specific detection. Custom text emotes use normal chat confirmation; whispers and built-in emotes remain automatic.
+
 # 0.1.0-beta.5
 
 - Ports the Forever-tested targeted-emote fix: use the caster's plain character name for THANK, but preserve realm-qualified whisper addresses.
