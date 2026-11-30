@@ -2,7 +2,7 @@
 ## Title: ClassicThanks
 ## Notes: Automatic thank-you whispers and targeted emotes for buffs lasting over five minutes.
 ## Author: Sinestro
-## Version: 1.0.0
+## Version: 1.0.1
 ## IconTexture: Interface\AddOns\ClassicThanks\minimap.tga
 ## SavedVariables: ClassicThanksDB
 ## SavedVariablesPerCharacter: ClassicThanksCharDB
